@@ -1,0 +1,29 @@
+{
+  "name": "@szk302/evidence-marker",
+  "version": "0.1.0",
+  "description": "スクリーンショットに赤枠・コメント・矢印を追加して .drawio.png を生成する CLI",
+  "type": "module",
+  "bin": {
+    "evimark": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.2.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "MIT"
+}

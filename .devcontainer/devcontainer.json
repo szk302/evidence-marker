@@ -1,0 +1,31 @@
+{
+    "name": "${localWorkspaceFolderBasename}",
+    "dockerComposeFile": [
+        "./dev-env/compose.yml",
+        "compose.override.yml"
+    ],
+    "features": {
+        "ghcr.io/szk302/dev-env/vscode-common:1": {},
+        "ghcr.io/szk302/dev-env/vscode-python:1": {},
+        "ghcr.io/szk302/dev-env/vscode-terraform:1": {}
+    },
+    "service": "user",
+    "workspaceFolder": "/home/dev/work",
+    // コンテナ内ユーザーを明示。イメージは UID/GID=1000 で dev を作成済みなので、
+    // CLI に推測・書き換えをさせず、ビルド時に確定した値を使わせる。
+    // containerUser=プロセス実行ユーザー、remoteUser=VS Code 接続ユーザー。
+    "remoteUser": "dev",
+    "containerUser": "dev",
+    // ホストの UID/GID と一致済みのため実行時の書き換えは不要。UID を固定する。
+    "updateRemoteUserUID": false,
+    // evimark が生成する .drawio.png をエディタ上でそのまま開いて編集するため。
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "hediet.vscode-drawio"
+            ]
+        }
+    },
+    "initializeCommand": "${localWorkspaceFolder}/.devcontainer/dev-env/setup-docker-env.sh",
+    "shutdownAction": "stopCompose"
+}

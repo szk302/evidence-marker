@@ -1,0 +1,19 @@
+{
+  "features": {
+    "ghcr.io/szk302/dev-env/vscode-common:1": {
+      "version": "1.0.4",
+      "resolved": "ghcr.io/szk302/dev-env/vscode-common@sha256:41acb03e47c32fd998425535cab6b1c0219b1ab6cba7e0380775d9f2ebe3cd2b",
+      "integrity": "sha256:41acb03e47c32fd998425535cab6b1c0219b1ab6cba7e0380775d9f2ebe3cd2b"
+    },
+    "ghcr.io/szk302/dev-env/vscode-python:1": {
+      "version": "1.0.2",
+      "resolved": "ghcr.io/szk302/dev-env/vscode-python@sha256:2d6f942e19c2a379e8a2e3dca2837de4d68184dda326da9fe17775b7db5b6cba",
+      "integrity": "sha256:2d6f942e19c2a379e8a2e3dca2837de4d68184dda326da9fe17775b7db5b6cba"
+    },
+    "ghcr.io/szk302/dev-env/vscode-terraform:1": {
+      "version": "1.0.3",
+      "resolved": "ghcr.io/szk302/dev-env/vscode-terraform@sha256:631f9825f82e9dea37b974219d444f7c3cdf8d7d550d1c4a90ab7b5db3ee9758",
+      "integrity": "sha256:631f9825f82e9dea37b974219d444f7c3cdf8d7d550d1c4a90ab7b5db3ee9758"
+    }
+  }
+}
