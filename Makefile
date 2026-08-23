@@ -37,6 +37,24 @@ setup-font: ## 同梱フォントとそのライセンスを取得し直しま�
 fetch-submodules: ## サブモジュールを取得します。
 	git submodule update --init --recursive
 
+# --- リリース ---------------------------------------------------------------
+# 以下は git-cliff を使う。通常の開発では不要なので、変数展開が走らないよう
+# パターンターゲットの中でだけ呼ぶ（サンプルのように := で先読みすると
+# git-cliff 未導入の環境で make setup ごと失敗する）。
+
+.PHONY: show-next-version-%
+show-next-version-%: ## 次のバージョンを表示します。(-%: major | minor | patch | auto)
+	@git-cliff --bump "${@:show-next-version-%=%}" --context | jq -r '.[0].version'
+
+.PHONY: gen-changelog-%
+gen-changelog-%: ## CHANGELOG を生成します。(-%: バージョン)
+	git-cliff --tag "${@:gen-changelog-%=%}" --output docs/CHANGELOG.md
+
+.PHONY: bump-version-%
+bump-version-%: ## package.json のバージョンを更新します。(-%: バージョン)
+	# 初回リリースは算出結果が package.json の現在値と同じになりうるため許可する。
+	@npm version "${@:bump-version-%=%}" --no-git-tag-version --allow-same-version
+
 .PHONY: help
 help:
 	@grep -E '^[0-9a-zA-Z_%-]+:.*?## .*$$' Makefile | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'

@@ -2,6 +2,23 @@
   "name": "@szk302/evidence-marker",
   "version": "0.1.0",
   "description": "スクリーンショットに赤枠・コメント・矢印を追加して .drawio.png を生成する CLI",
+  "keywords": [
+    "drawio",
+    "screenshot",
+    "annotation",
+    "evidence",
+    "png",
+    "cli"
+  ],
+  "author": "szk302",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/szk302/evidence-marker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/szk302/evidence-marker/issues"
+  },
+  "homepage": "https://github.com/szk302/evidence-marker#readme",
   "type": "module",
   "bin": {
     "evimark": "dist/cli.js"
@@ -11,12 +28,16 @@
     "assets",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.2.0"
   },
   "scripts": {
     "build": "tsc",
-    "test": "npm run build && node --test test/*.test.ts"
+    "test": "npm run build && node --test test/*.test.ts",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@napi-rs/canvas": "^1.0.7"
