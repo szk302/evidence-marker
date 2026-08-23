@@ -7,6 +7,9 @@ on:
     types:
       - closed
 
+# 既定は無権限にして、必要な権限は各ジョブで明示する。
+permissions: {}
+
 jobs:
   release:
     if: |
@@ -58,9 +61,11 @@ jobs:
           node-version: '24.14.1'
           registry-url: 'https://registry.npmjs.org'
 
+      # このジョブは npm publish 権限（OIDC）を持つため、依存の install スクリプトは
+      # 走らせない。現時点で install スクリプトを持つ依存は無く、副作用もない。
       - name: Install dependencies
         if: steps.tag-check.outputs.exists == 'false'
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Verify package integrity
         if: steps.tag-check.outputs.exists == 'false'
@@ -98,7 +103,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.package.outputs.version }}
-          SHA: ${{ github.sha }}
+          # pull_request イベントの github.sha は refs/pull/N/merge の一時的な
+          # マージコミットで main 上には存在しない。実際に main へ載った
+          # コミットを指すよう merge_commit_sha を使う。
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
           PR_BODY: ${{ github.event.pull_request.body }}
 
   comment:
