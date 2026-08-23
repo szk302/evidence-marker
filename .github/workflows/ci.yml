@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+# 既定は無権限にして、必要な権限は各ジョブで明示する。
+permissions: {}
+
+# 同一 PR に連続で push したときは古い実行を打ち切る。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
+        with:
+          # test スクリプトが .ts を直接実行するため、型ストリップが既定で有効な
+          # バージョンが必要（Node 22.18 以降 / 24 系）。release.yml と揃える。
+          node-version: '24.14.1'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build and test
+        run: npm test
+
+      # test/ はルート tsconfig の include 外で、これが唯一の型チェック経路になる。
+      - name: Type-check tests
+        run: npx tsc -p test
+
+      # files の変更でフォント本体や OFL 全文が公開物から抜けるのを PR 時点で防ぐ。
+      # release.yml にも同じ検証があるが、マージ後に気づいても手遅れなため前倒しする。
+      - name: Verify bundled font license is packed
+        run: |
+          npm pack --dry-run --json | jq -e '
+            .[0].files | map(.path) as $f
+            | ($f | index("assets/NotoSansJP-Regular.otf"))
+              and ($f | index("assets/NotoSansJP-Regular.LICENSE.txt"))
+              and ($f | index("LICENSE"))
+          ' >/dev/null
