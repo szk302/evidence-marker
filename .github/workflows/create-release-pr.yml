@@ -13,6 +13,9 @@ on:
           - minor
           - major
 
+# 既定は無権限にして、必要な権限は各ジョブで明示する。
+permissions: {}
+
 jobs:
   create-release-pr:
     runs-on: ubuntu-latest
@@ -93,9 +96,12 @@ jobs:
               --jq '.body')
           fi
 
-          echo "RELEASE_NOTES<<EOF" >> $GITHUB_ENV
+          # リリースノートには外部コントリビュータの PR タイトルが含まれる。
+          # 固定デリミタだと本文側から閉じて環境変数を注入できるため乱数にする。
+          DELIM="EOF_$(openssl rand -hex 16)"
+          echo "RELEASE_NOTES<<$DELIM" >> $GITHUB_ENV
           echo "$RELEASE_NOTES" >> $GITHUB_ENV
-          echo "EOF" >> $GITHUB_ENV
+          echo "$DELIM" >> $GITHUB_ENV
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.get-version.outputs.version }}
